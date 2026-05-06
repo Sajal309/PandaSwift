@@ -10,21 +10,27 @@ public struct Rolling<T: PandasNumeric> {
         self.window = window
     }
 
+    private func asDoubles() -> [Double] {
+        series.scalars.map { s in
+            s.isMissing ? .nan : (s.doubleValue ?? .nan)
+        }
+    }
+
     public func mean() -> Series<Double> {
         guard series.count >= window else {
             return Series<Double>([], name: series.name)
         }
-        let values = series.values
+        let values = asDoubles()
         var result = [Double]()
         var currentSum: Double = 0
         for i in 0..<(window - 1) {
-            currentSum += values[i].doubleValue
+            currentSum += values[i]
             result.append(.nan)
         }
         for i in (window - 1)..<series.count {
-            currentSum += values[i].doubleValue
+            currentSum += values[i]
             result.append(currentSum / Double(window))
-            currentSum -= values[i - window + 1].doubleValue
+            currentSum -= values[i - window + 1]
         }
         return Series<Double>(result, index: series.index.labels, name: series.name)
     }
@@ -33,17 +39,17 @@ public struct Rolling<T: PandasNumeric> {
         guard series.count >= window else {
             return Series<Double>([], name: series.name)
         }
-        let values = series.values
+        let values = asDoubles()
         var result = [Double]()
         var currentSum: Double = 0
         for i in 0..<(window - 1) {
-            currentSum += values[i].doubleValue
+            currentSum += values[i]
             result.append(.nan)
         }
         for i in (window - 1)..<series.count {
-            currentSum += values[i].doubleValue
+            currentSum += values[i]
             result.append(currentSum)
-            currentSum -= values[i - window + 1].doubleValue
+            currentSum -= values[i - window + 1]
         }
         return Series<Double>(result, index: series.index.labels, name: series.name)
     }
@@ -52,7 +58,7 @@ public struct Rolling<T: PandasNumeric> {
         guard series.count >= window else {
             return Series<Double>([], name: series.name)
         }
-        let values = series.values
+        let values = asDoubles()
         var result = [Double]()
         for i in 0..<series.count {
             let start = Swift.max(0, i - window + 1)
@@ -61,9 +67,9 @@ public struct Rolling<T: PandasNumeric> {
                 result.append(.nan)
             } else {
                 let slice = values[start...i]
-                let m = slice.reduce(0.0) { $0 + $1.doubleValue } / Double(window)
+                let m = slice.reduce(0.0, +) / Double(window)
                 let variance = slice.reduce(0.0) { acc, v in
-                    let diff = v.doubleValue - m
+                    let diff = v - m
                     return acc + diff * diff
                 } / Double(window - ddof)
                 result.append(sqrt(variance))
@@ -78,7 +84,7 @@ extension Rolling where T: Comparable {
         guard series.count >= window else {
             return Series<T>([], name: series.name)
         }
-        let values = series.values
+        let optVals = series.optionalValues
         var result = [T]()
         for i in 0..<series.count {
             let start = Swift.max(0, i - window + 1)
@@ -86,7 +92,12 @@ extension Rolling where T: Comparable {
             if end - start < window {
                 result.append(Rolling.sentinel(T.self))
             } else {
-                result.append(values[start...i].min()!)
+                let windowSlice = optVals[start...i].compactMap { $0 }
+                if let m = windowSlice.min() {
+                    result.append(m)
+                } else {
+                    result.append(Rolling.sentinel(T.self))
+                }
             }
         }
         return Series(result, index: series.index.labels, name: series.name)
@@ -96,7 +107,7 @@ extension Rolling where T: Comparable {
         guard series.count >= window else {
             return Series<T>([], name: series.name)
         }
-        let values = series.values
+        let optVals = series.optionalValues
         var result = [T]()
         for i in 0..<series.count {
             let start = Swift.max(0, i - window + 1)
@@ -104,7 +115,12 @@ extension Rolling where T: Comparable {
             if end - start < window {
                 result.append(Rolling.sentinel(T.self))
             } else {
-                result.append(values[start...i].max()!)
+                let windowSlice = optVals[start...i].compactMap { $0 }
+                if let m = windowSlice.max() {
+                    result.append(m)
+                } else {
+                    result.append(Rolling.sentinel(T.self))
+                }
             }
         }
         return Series(result, index: series.index.labels, name: series.name)

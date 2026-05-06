@@ -95,11 +95,9 @@ extension Series where T: Numeric {
     public func sum(skipna: Bool = true) -> T {
         var total = T.zero
         let storage = toAnySeries()
-        var hasMissing = false
         for i in 0..<count {
             let s = storage.scalar(at: i)
             if s.isMissing {
-                hasMissing = true
                 if !skipna { return T.zero }
                 continue
             }

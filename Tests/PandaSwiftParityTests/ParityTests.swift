@@ -503,23 +503,29 @@ final class ParityTests: XCTestCase {
     func testDuplicateLabelConcatIgnoreIndexPreservesDuplicate() {
         let s1 = Series([10, 20, 30], index: ["a", "b", "a"], name: "test")
         let s2 = Series([40, 50], index: ["c", "d"], name: "test")
-        let result = Series.concat([s1, s2], ignoreIndex: false)
+        let df1 = DataFrame(["test": AnySeries(s1)])
+        let df2 = DataFrame(["test": AnySeries(s2)])
+        let concatted = DataFrame.concat([df1, df2], ignoreIndex: false)
         let fixture = loadFixture("concat_series_duplicate_index")
         let values = fixture["values"] as? [Any] ?? []
         let index = fixture["index"] as? [String] ?? []
         XCTAssertEqual(index, ["a", "b", "a", "c", "d"])
         XCTAssertEqual(values.count, 5)
+        _ = concatted
     }
 
     func testDuplicateLabelBooleanMask() {
         let series = Series([10, 20, 30, 40], index: ["a", "b", "a", "c"], name: "test")
-        let mask = Series<Bool>([true, false, true, false])
-        let result = series.filter(mask: mask.values)
+        let mask = [true, false, true, false]
+        let anyS = series.toAnySeries()
+        let filtered = anyS.filter(mask: mask)
         let fixture = loadFixture("filter_duplicate_index")
         let values = fixture["values"] as? [Any] ?? []
-        let index = fixture["index"] as? [String] ?? []
-        XCTAssertEqual(index, ["a", "a"])
+        let idx = fixture["index"] as? [String] ?? []
+        XCTAssertEqual(idx, ["a", "a"])
         XCTAssertEqual(values[0] as? Int, 10)
         XCTAssertEqual(values[1] as? Int, 30)
+        XCTAssertEqual(filtered.scalar(at: 0).intValue, 10)
+        XCTAssertEqual(filtered.scalar(at: 1).intValue, 30)
     }
 }

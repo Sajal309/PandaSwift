@@ -4,6 +4,27 @@ public struct Series<T: PandasType> {
     private var _storage: AnySeries
     private var _index: AnyIndex
 
+    /// Returns a non-null `[T]` array of values, throwing if any element is missing.
+    /// For lossy access to non-float nullable types, see ``values``.
+    /// For correct missingness-preserving access, use ``optionalValues`` or ``scalars``.
+    public var requiredValues: [T] {
+        get throws {
+            var result: [T] = []
+            let anyS = _storage
+            for i in 0..<anyS.count {
+                let s = anyS.scalar(at: i)
+                if s.isMissing {
+                    throw PandaSwiftError.missingValue(at: i)
+                }
+                guard let v = convertScalar(s, to: T.self) else {
+                    throw PandaSwiftError.missingValue(at: i)
+                }
+                result.append(v)
+            }
+            return result
+        }
+    }
+
     /// Returns a lossy `[T]` array of values.
     ///
     /// Missing values are replaced with type-specific sentinels:
@@ -54,6 +75,12 @@ public struct Series<T: PandasType> {
         precondition(values.count == labels.count, "Values and index must have the same length")
         self._storage = makeAnySeries(from: values, name: name)
         self._index = AnyIndex(labels)
+    }
+
+    public init(_ values: [T], index intLabels: [Int], name: String? = nil) {
+        precondition(values.count == intLabels.count, "Values and index must have the same length")
+        self._storage = makeAnySeries(from: values, name: name)
+        self._index = AnyIndex(intLabels)
     }
 
     public init(storage: AnySeries, index: AnyIndex) {

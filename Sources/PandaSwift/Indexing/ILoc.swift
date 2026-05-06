@@ -99,7 +99,7 @@ public struct DataFrameILoc {
     private func buildDataFrame(rows: [Int], cols: [Int]) throws -> DataFrame {
         guard !rows.isEmpty else {
             let names = try columnNames(at: cols)
-            return DataFrame(cols: names.map { ($0, AnySeries.fromScalars([], name: $0)) }, index: Index([]))
+            return DataFrame(cols: names.map { ($0, AnySeries.fromScalars([], name: $0)) }, index: Index([String]()))
         }
         var colTuples: [(String, AnySeries)] = []
         for colPos in cols {

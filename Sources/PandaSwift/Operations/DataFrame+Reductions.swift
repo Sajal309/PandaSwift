@@ -302,15 +302,6 @@ extension DataFrame {
                         result = Double(vals.count)
                     }
                 }
-                let label: String
-                switch op {
-                case .sum: label = "sum"
-                case .mean: label = "mean"
-                case .min: label = "min"
-                case .max: label = "max"
-                case .std: label = "std"
-                case .count: label = "count"
-                }
                 cols.append((name, AnySeries.float([result], name: col.name)))
             }
         }

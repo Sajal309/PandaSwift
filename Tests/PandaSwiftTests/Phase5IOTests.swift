@@ -297,7 +297,13 @@ final class Phase5IOTests: XCTestCase {
         XCTAssertEqual(names?.values, ["Alice", "Bob"])
     }
 
-    // MARK: - 5.4 Parquet (disabled pending binary format fixes)
+    // MARK: - 5.4 Parquet
+    // NOTE: Parquet I/O tests below are disabled pending real Apache Parquet support.
+    // The current implementation uses a PandaSwift-specific "PSWP" internal format
+    // (see Sources/PandaSwift/IO/Parquet.swift). Real Arrow/Parquet I/O is planned
+    // for a future release (Phase F of the implementation slate).
+    // Tests are prefixed with _disabled_ to exclude them from the test runner.
+
     func _disabled_testParquetRoundtrip() throws {
         let df = DataFrame([
             "age": AnySeries(Series([25, 30, 35])),
@@ -441,6 +447,11 @@ final class Phase5IOTests: XCTestCase {
     #endif
 
     // MARK: - 5.6 Feather
+    // NOTE: Feather I/O tests below are disabled pending real Apache Arrow/Feather support.
+    // The current implementation uses a PandaSwift-specific "FEA1" internal format
+    // (see Sources/PandaSwift/IO/Feather.swift). Real Arrow Feather I/O is planned
+    // for a future release (Phase F of the implementation slate).
+    // Tests are prefixed with _ to exclude them from the test runner.
 
     func _testFeatherRoundtrip() throws {
         let df = DataFrame([

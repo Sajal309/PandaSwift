@@ -3,7 +3,10 @@ import Foundation
 extension Series where T: Hashable {
     public func isin(_ values: [T]) -> Series<Bool> {
         let valueSet = Set(values)
-        let bools = self.values.map { valueSet.contains($0) }
+        let bools = self.optionalValues.map { opt -> Bool in
+            guard let v = opt else { return false }
+            return valueSet.contains(v)
+        }
         return Series<Bool>(bools, index: self.index.labels, name: self.name)
     }
 }

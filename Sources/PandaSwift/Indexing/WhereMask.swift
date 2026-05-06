@@ -8,7 +8,8 @@ extension Series {
         var newScalars: [PandasScalar] = []
         for i in 0..<count {
             let s = scalars[i]
-            if cond.values[i] {
+            let condTrue = cond.scalars[i].boolValue ?? false
+            if condTrue {
                 newScalars.append(s)
             } else {
                 newScalars.append(scalarFromValue(other))
@@ -18,7 +19,10 @@ extension Series {
     }
 
     public func `where`(callable cond: (T) -> Bool, other: T) -> Series<T> {
-        let bools = values.map { cond($0) }
+        let bools = optionalValues.map { opt -> Bool in
+            guard let v = opt else { return false }
+            return cond(v)
+        }
         return `where`(Series<Bool>(bools, index: index.labels, name: name), other: other)
     }
 
@@ -27,7 +31,8 @@ extension Series {
         var newScalars: [PandasScalar] = []
         for i in 0..<count {
             let s = scalars[i]
-            if cond.values[i] {
+            let condTrue = cond.scalars[i].boolValue ?? false
+            if condTrue {
                 newScalars.append(scalarFromValue(other))
             } else {
                 newScalars.append(s)
@@ -37,7 +42,10 @@ extension Series {
     }
 
     public func mask(callable cond: (T) -> Bool, other: T) -> Series<T> {
-        let bools = values.map { cond($0) }
+        let bools = optionalValues.map { opt -> Bool in
+            guard let v = opt else { return false }
+            return cond(v)
+        }
         return mask(Series<Bool>(bools, index: index.labels, name: name), other: other)
     }
 

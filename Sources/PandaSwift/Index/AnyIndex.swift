@@ -49,6 +49,21 @@ public struct AnyIndex: IndexProtocol, Equatable {
         override func appendLabel(_ label: String) -> AnyIndex { index.appendLabel(label) }
     }
 
+    private final class IntLabelIndexStorage: AnyIndexStorage {
+        let index: IntLabelIndex
+
+        init(_ index: IntLabelIndex) {
+            self.index = index
+            super.init(name: index.name, count: index.count, isRangeIndex: false)
+        }
+
+        override func label(at position: Int) -> String { index.label(at: position) }
+        override func positions(for label: String) -> [Int] { index.positions(for: label) }
+        override func slice(_ range: Range<Int>) -> AnyIndex { index.slice(range) }
+        override func reorder(_ indices: [Int]) -> AnyIndex { index.reorder(indices) }
+        override func appendLabel(_ label: String) -> AnyIndex { index.appendLabel(label) }
+    }
+
     public init(_ index: LabelIndex) {
         _storage = LabelIndexStorage(index)
     }
@@ -57,8 +72,16 @@ public struct AnyIndex: IndexProtocol, Equatable {
         _storage = RangeIndexStorage(index)
     }
 
+    public init(_ index: IntLabelIndex) {
+        _storage = IntLabelIndexStorage(index)
+    }
+
     public init(_ labels: [String]) {
         self.init(LabelIndex(labels))
+    }
+
+    public init(_ intLabels: [Int]) {
+        self.init(IntLabelIndex(intLabels))
     }
 
     public init(count: Int) {
@@ -84,6 +107,22 @@ public struct AnyIndex: IndexProtocol, Equatable {
 
     public var labels: [String] {
         (0..<count).map { label(at: $0) }
+    }
+
+    public var intLabels: [Int]? {
+        guard let storage = _storage as? IntLabelIndexStorage else { return nil }
+        return storage.index.intLabels
+    }
+
+    public func positions(forInt label: Int) -> [Int] {
+        if let storage = _storage as? IntLabelIndexStorage {
+            return storage.index.positions(forInt: label)
+        }
+        return []
+    }
+
+    public func firstPosition(forInt label: Int) -> Int? {
+        positions(forInt: label).first
     }
 
     public static func == (lhs: AnyIndex, rhs: AnyIndex) -> Bool {

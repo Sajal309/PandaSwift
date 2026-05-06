@@ -49,7 +49,7 @@ extension GroupBy {
         var resultScalars: [PandasScalar] = []
         var newLabels: [String] = []
 
-        for (gi, key) in keys.enumerated() {
+        for (_, key) in keys.enumerated() {
             let indices = grp[key] ?? []
             let subDF = extractGroup(indices)
             guard let series = closure(subDF), series.count > 0 else { continue }

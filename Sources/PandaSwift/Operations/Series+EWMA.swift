@@ -3,12 +3,14 @@ import Foundation
 extension Series where T: PandasNumeric {
 
     public func ewma(span: Int, adjust: Bool = true) -> Series<Double> {
-        guard span > 0, !values.isEmpty else {
+        let dv = scalars.map { s in
+            s.isMissing ? Double.nan : (s.doubleValue ?? .nan)
+        }
+        guard span > 0, !dv.isEmpty else {
             return Series<Double>([], name: name)
         }
-        let dv = values.map(\.doubleValue)
         let alpha = 2.0 / (Double(span) + 1.0)
-        var result = [Double](repeating: 0, count: values.count)
+        var result = [Double](repeating: 0, count: dv.count)
 
         if adjust {
             var weightedSum: Double = 0
@@ -35,12 +37,14 @@ extension Series where T: PandasNumeric {
     }
 
     public func ewmaStd(span: Int, adjust: Bool = true) -> Series<Double> {
-        guard span > 0, !values.isEmpty else {
+        let dv = scalars.map { s in
+            s.isMissing ? Double.nan : (s.doubleValue ?? .nan)
+        }
+        guard span > 0, !dv.isEmpty else {
             return Series<Double>([], name: name)
         }
-        let dv = values.map(\.doubleValue)
         let alpha = 2.0 / (Double(span) + 1.0)
-        let n = values.count
+        let n = dv.count
         let ewmaVals = ewma(span: span, adjust: adjust).values
         var result = [Double](repeating: .nan, count: n)
 

@@ -88,7 +88,7 @@ extension DataFrame {
         var cols: [(String, AnySeries)] = []
         for name in _columnOrder {
             guard let col = _columns[name] else { continue }
-            var scalars = (0..<col.count).map { col.scalar(at: $0) }
+            let scalars = (0..<col.count).map { col.scalar(at: $0) }
             let fill: PandasScalar = .missing
             var shifted = [PandasScalar](repeating: fill, count: scalars.count)
             if periods > 0 {

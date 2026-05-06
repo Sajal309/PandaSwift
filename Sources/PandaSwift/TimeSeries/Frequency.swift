@@ -8,7 +8,7 @@ extension DataFrame {
         let dates = extractDates(from: dateCol)
         guard !dates.isEmpty else { return nil }
 
-        var cal = Calendar.current
+        let cal = Calendar.current
         let fullRange = dateRange(start: dates.first!, end: dates.last!, freq: freq)
         let targetDates = fullRange.dates
 

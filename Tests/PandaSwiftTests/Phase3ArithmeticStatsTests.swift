@@ -414,15 +414,20 @@ final class Phase3ArithmeticStatsTests: XCTestCase {
     }
 
     func testDataFrameCorrwith() {
-        let df = DataFrame([
-            "a": AnySeries(Series([1.0, 2.0, 3.0, 4.0, 5.0])),
-            "b": AnySeries(Series([5.0, 4.0, 3.0, 2.0, 1.0])),
-            "c": AnySeries(Series(["x", "y", "z", "w", "v"])),
+        let df = DataFrame(cols: [
+            ("a", AnySeries(Series([1.0, 2.0, 3.0, 4.0, 5.0]))),
+            ("b", AnySeries(Series([5.0, 4.0, 3.0, 2.0, 1.0]))),
+            ("c", AnySeries(Series(["x", "y", "z", "w", "v"]))),
         ])
         let s = Series<Double>([1.0, 2.0, 3.0, 4.0, 5.0])
         let result = df.corrwith(s)
         XCTAssertNotNil(result)
-        XCTAssertEqual(result!.values[0], 1.0, accuracy: 1e-10)
+        let corrA: Double? = result!["a"]
+        let corrB: Double? = result!["b"]
+        XCTAssertNotNil(corrA)
+        XCTAssertNotNil(corrB)
+        XCTAssertEqual(corrA!, 1.0, accuracy: 1e-10)
+        XCTAssertEqual(corrB!, -1.0, accuracy: 1e-10)
     }
 
     // MARK: - 3.7 round(), clip()

@@ -70,7 +70,7 @@ extension DataFrame {
             for i in 0..<rowCount {
                 let s = col.scalar(at: i)
                 if s.isMissing {
-                    var emptyLen: UInt32 = 0
+                    let emptyLen: UInt32 = 0
                     withUnsafeBytes(of: emptyLen) { colData.append(contentsOf: $0) }
                 } else {
                     var strData = Data()
@@ -82,7 +82,7 @@ extension DataFrame {
                     default:
                         strData = s.description.data(using: .utf8) ?? Data()
                     }
-                    var len = UInt32(strData.count)
+                    let len = UInt32(strData.count)
                     withUnsafeBytes(of: len) { colData.append(contentsOf: $0) }
                     colData.append(strData)
                 }
@@ -145,7 +145,7 @@ extension DataFrame {
         let metadataData = fileData[12..<metadataEnd]
         let metadata = try JSONDecoder().decode(ParquetMetadata.self, from: metadataData)
 
-        var bodyData = fileData[metadataEnd...]
+        let bodyData = fileData[metadataEnd...]
         let compression = ParquetCompression(rawValue: metadata.compression) ?? .uncompressed
 
         var cols: [(String, AnySeries)] = []
@@ -160,12 +160,12 @@ extension DataFrame {
                 colData = colSegment
             }
 
-            let nullEnd = metadata.numRows
+            _ = metadata.numRows
             var scalars: [PandasScalar] = []
             var offset = metadata.numRows
 
             let dtype = stringToDtype(colMeta.dtype)
-            let strStart = offset + metadata.numRows * 8
+            _ = offset + metadata.numRows * 8
 
             for i in 0..<metadata.numRows {
                 let isNull = colData[i] != 0

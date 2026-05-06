@@ -15,15 +15,15 @@ extension DataFrame {
         marginsName: String = "All"
     ) -> DataFrame? {
         guard index.count == columns.count else { return nil }
-        guard !index.values.isEmpty else { return nil }
+        guard !index.optionalValues.compactMap({ $0 }).isEmpty else { return nil }
 
-        let rowCats = Array(Set(index.values)).sorted()
-        let colCats = Array(Set(columns.values)).sorted()
+        let rowCats = Array(Set(index.optionalValues.compactMap { $0 })).sorted()
+        let colCats = Array(Set(columns.optionalValues.compactMap { $0 })).sorted()
 
         var grid: [String: [String: [Double]]] = [:]
         for i in 0..<index.count {
-            let r = index.values[i]
-            let c = columns.values[i]
+            guard let r = index.optionalValues[i] else { continue }
+            guard let c = columns.optionalValues[i] else { continue }
             let v = values?[i] ?? 1.0
             grid[r, default: [:]][c, default: []].append(v)
         }
@@ -165,12 +165,16 @@ extension DataFrame {
         var codeMap: [String: Int] = [:]
         var codes: [Int] = []
 
-        for val in series.values {
-            if let existing = codeMap[val] {
+        for val in series.optionalValues {
+            guard let v = val else {
+                codes.append(-1)
+                continue
+            }
+            if let existing = codeMap[v] {
                 codes.append(existing)
             } else {
-                codeMap[val] = categories.count
-                categories.append(val)
+                codeMap[v] = categories.count
+                categories.append(v)
                 codes.append(categories.count - 1)
             }
         }
@@ -178,7 +182,9 @@ extension DataFrame {
     }
 
     public static func factorize<T: PandasType>(_ series: Series<T>) -> (codes: [Int], categories: [String]) {
-        let strings = series.values.map { String(describing: $0) }
+        let strings = series.scalars.map { s in
+            s.isMissing ? "" : s.description
+        }
         return factorize(Series(strings, name: series.name))
     }
 

@@ -160,7 +160,7 @@ extension Resampler {
             guard let truncated = truncateResample(adjusted, to: frequency, calendar: calendar) else { continue }
 
             if let off = offset { adjusted = truncated.addingTimeInterval(off) }
-            let key = closed == .left ? truncated : adjusted
+            _ = closed == .left ? truncated : adjusted
 
             buckets[truncated, default: []].append(i)
         }

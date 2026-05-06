@@ -41,7 +41,7 @@ extension DataFrame {
         }
 
         guard sampleSize > 0, rowCount > 0 else {
-            return DataFrame(cols: _columnOrder.map { ($0, AnySeries.fromScalars([], name: $0)) }, index: Index([]))
+            return DataFrame(cols: _columnOrder.map { ($0, AnySeries.fromScalars([], name: $0)) }, index: Index([String]()))
         }
 
         var rng: SimpleRNG

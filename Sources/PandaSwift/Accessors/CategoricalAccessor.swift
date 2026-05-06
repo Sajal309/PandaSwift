@@ -81,7 +81,7 @@ public struct CatAccessor {
     }
 
     public func asOrdered() -> (Series<String>, Categorical) {
-        var cat = categorical
+        let cat = categorical
         return (series, Categorical(categories: cat.categories, ordered: true, codes: cat.codes))
     }
 

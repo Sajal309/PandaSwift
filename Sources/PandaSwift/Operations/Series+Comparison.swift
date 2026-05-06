@@ -1,68 +1,104 @@
 extension Series where T: Equatable {
 
     public static func == (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 == rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { $0 == rhs }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func != (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 != rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { $0 != rhs }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func == (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(==), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return false }
+            return a == b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func != (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(!=), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return true }
+            return a != b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 }
 
 extension Series where T: Comparable {
 
     public static func < (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 < rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { opt in
+            guard let v = opt else { return false }
+            return v < rhs
+        }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func <= (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 <= rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { opt in
+            guard let v = opt else { return false }
+            return v <= rhs
+        }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func > (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 > rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { opt in
+            guard let v = opt else { return false }
+            return v > rhs
+        }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func >= (lhs: Series<T>, rhs: T) -> Series<Bool> {
-        Series<Bool>(lhs.values.map { $0 >= rhs }, index: lhs.index.labels, name: lhs.name)
+        Series<Bool>(lhs.optionalValues.map { opt in
+            guard let v = opt else { return false }
+            return v >= rhs
+        }, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func < (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(<), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return false }
+            return a < b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func <= (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(<=), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return false }
+            return a <= b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func > (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(>), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return false }
+            return a > b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 
     public static func >= (lhs: Series<T>, rhs: Series<T>) -> Series<Bool> {
         precondition(lhs.count == rhs.count, "Series must have same length for element-wise comparison")
-        return Series<Bool>(zip(lhs.values, rhs.values).map(>=), index: lhs.index.labels, name: lhs.name)
+        let result = zip(lhs.optionalValues, rhs.optionalValues).map { a, b -> Bool in
+            guard let a = a, let b = b else { return false }
+            return a >= b
+        }
+        return Series<Bool>(result, index: lhs.index.labels, name: lhs.name)
     }
 
     public func min() -> T? {
-        values.min()
+        optionalValues.compactMap { $0 }.min()
     }
 
     public func max() -> T? {
-        values.max()
+        optionalValues.compactMap { $0 }.max()
     }
 
     public func sortValues(ascending: Bool = true, naPosition: String = "last") -> Series<T> {

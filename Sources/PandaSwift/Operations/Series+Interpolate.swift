@@ -96,7 +96,7 @@ extension Series where T: PandasNumeric {
         guard xs.count >= 2 else { return interpolateLinear() }
 
         let n = xs.count
-        var a = ys
+        let a = ys
         var b = [Double](repeating: 0, count: n - 1)
         var d = [Double](repeating: 0, count: n - 1)
         var h = [Double](repeating: 0, count: n - 1)
@@ -135,7 +135,7 @@ extension Series where T: PandasNumeric {
 
         var result = [PandasScalar](repeating: .missing, count: count)
         for i in 0..<count {
-            if let pos = positions.firstIndex(of: i) {
+            if positions.firstIndex(of: i) != nil {
                 result[i] = storage.scalar(at: i)
             } else {
                 var seg = 0
