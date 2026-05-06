@@ -192,8 +192,8 @@ extension AccelerateOps {
         let n = Double(x.count)
         let meanX = mean(x)
         let meanY = mean(y)
-        var centeredX = x.map { $0 - meanX }
-        var centeredY = y.map { $0 - meanY }
+        let centeredX = x.map { $0 - meanX }
+        let centeredY = y.map { $0 - meanY }
         let cov = dot(centeredX, centeredY) / n
         let stdX = std(x)
         let stdY = std(y)

@@ -61,7 +61,7 @@ extension DataFrame {
             for i in 0..<rowCount {
                 let s = col.scalar(at: i)
                 if s.isMissing {
-                    var emptyLen: UInt32 = 0
+                    let emptyLen: UInt32 = 0
                     withUnsafeBytes(of: emptyLen) { colData.append(contentsOf: $0) }
                 } else {
                     var strData = Data()
@@ -73,7 +73,7 @@ extension DataFrame {
                     default:
                         strData = s.description.data(using: .utf8) ?? Data()
                     }
-                    var len = UInt32(strData.count)
+                    let len = UInt32(strData.count)
                     withUnsafeBytes(of: len) { colData.append(contentsOf: $0) }
                     colData.append(strData)
                 }
