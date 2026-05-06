@@ -207,7 +207,7 @@ final class ParityTests: XCTestCase {
         let fixture = loadFixture("io_json_missing_keys")
         let jsonData = fixture["json_missing_keys"] as? [String: Any] ?? [:]
         let columns = jsonData["columns"] as? [String] ?? []
-        let data = jsonData["data"] as? [String: [Any]] ?? [:]
+        _ = jsonData["data"] as? [String: [Any]] ?? [:]
 
         XCTAssertEqual(Set(columns), Set(["a", "b", "c"]))
     }
@@ -288,9 +288,7 @@ final class ParityTests: XCTestCase {
     // MARK: - Integration tests against fixture data
 
     func testCSVPandasRoundtrip() {
-        let fixture = loadFixture("io_csv_typed")
-        let csvData = fixture["csv_typed"] as? [String: Any] ?? [:]
-        let data = csvData["data"] as? [String: [Any]] ?? [:]
+        _ = loadFixture("io_csv_typed")
 
         let csv = "int_col,float_col,str_col,bool_col\n1,1.5,hello,true\n2,2.5,world,false\n3,3.6,test,true"
         let df = try! DataFrame.readCSVString(csv)
@@ -511,7 +509,8 @@ final class ParityTests: XCTestCase {
         let index = fixture["index"] as? [String] ?? []
         XCTAssertEqual(index, ["a", "b", "a", "c", "d"])
         XCTAssertEqual(values.count, 5)
-        _ = concatted
+        XCTAssertEqual(concatted.rowCount, 5)
+        XCTAssertEqual(concatted.index.labels, ["a", "b", "a", "c", "d"])
     }
 
     func testDuplicateLabelBooleanMask() {

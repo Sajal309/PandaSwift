@@ -10,6 +10,7 @@ public enum PandaSwiftError: Error, LocalizedError, CustomStringConvertible {
     case shapeMismatch(String)
     case ioError(String)
     case dtypeMismatch(String)
+    case missingValue(at: Int)
 
     public var errorDescription: String? { description }
     public var description: String {
@@ -23,6 +24,7 @@ public enum PandaSwiftError: Error, LocalizedError, CustomStringConvertible {
         case .shapeMismatch(let msg): return "Shape mismatch: \(msg)"
         case .ioError(let msg): return "I/O error: \(msg)"
         case .dtypeMismatch(let msg): return "Dtype mismatch: \(msg)"
+        case .missingValue(let pos): return "Missing value at position \(pos)"
         }
     }
 }

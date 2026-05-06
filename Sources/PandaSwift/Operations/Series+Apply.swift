@@ -19,4 +19,15 @@ extension Series {
         }
         return Series(filtered, index: labels, name: name)
     }
+
+    public func filter(mask: [Bool]) -> Series<T> {
+        precondition(mask.count == count, "Mask must have same length as Series")
+        let anyS = toAnySeries()
+        let filtered = anyS.filter(mask: mask)
+        var newLabels: [String] = []
+        for i in 0..<mask.count where mask[i] {
+            newLabels.append(index.label(at: i))
+        }
+        return Series(storage: filtered, index: AnyIndex(newLabels))
+    }
 }
