@@ -1,0 +1,78 @@
+{
+  "left": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "data": {
+      "A": [
+        1.0,
+        2.0,
+        3.0,
+        null
+      ],
+      "B": [
+        4.0,
+        5.0,
+        6.0,
+        null
+      ],
+      "C": [
+        null,
+        null,
+        null,
+        null
+      ]
+    },
+    "dtypes": {
+      "A": "float64",
+      "B": "float64",
+      "C": "float64"
+    }
+  },
+  "right": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "a",
+      "b",
+      "c",
+      "d"
+    ],
+    "data": {
+      "A": [
+        null,
+        7.0,
+        8.0,
+        9.0
+      ],
+      "B": [
+        null,
+        null,
+        null,
+        null
+      ],
+      "C": [
+        null,
+        10.0,
+        11.0,
+        12.0
+      ]
+    },
+    "dtypes": {
+      "A": "float64",
+      "B": "float64",
+      "C": "float64"
+    }
+  }
+}

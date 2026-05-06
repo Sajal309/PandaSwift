@@ -1,0 +1,26 @@
+{
+  "size": {
+    "columns": [
+      "group",
+      "size"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "group": [
+        "a",
+        "b"
+      ],
+      "size": [
+        3,
+        2
+      ]
+    },
+    "dtypes": {
+      "group": "object",
+      "size": "int64"
+    }
+  }
+}

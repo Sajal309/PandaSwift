@@ -1,0 +1,32 @@
+{
+  "sum": {
+    "columns": [
+      "group",
+      "val1",
+      "val2"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "group": [
+        "a",
+        "b"
+      ],
+      "val1": [
+        8,
+        7
+      ],
+      "val2": [
+        80,
+        70
+      ]
+    },
+    "dtypes": {
+      "group": "object",
+      "val1": "int64",
+      "val2": "int64"
+    }
+  }
+}

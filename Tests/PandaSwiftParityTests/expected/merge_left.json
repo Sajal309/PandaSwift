@@ -1,0 +1,40 @@
+{
+  "left": {
+    "columns": [
+      "key",
+      "value_left",
+      "value_right"
+    ],
+    "index": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "data": {
+      "key": [
+        "a",
+        "b",
+        "c",
+        "d"
+      ],
+      "value_left": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "value_right": [
+        null,
+        20.0,
+        30.0,
+        40.0
+      ]
+    },
+    "dtypes": {
+      "key": "object",
+      "value_left": "int64",
+      "value_right": "float64"
+    }
+  }
+}

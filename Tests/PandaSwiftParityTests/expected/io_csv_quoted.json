@@ -1,0 +1,32 @@
+{
+  "csv_quoted": {
+    "columns": [
+      "a",
+      "b",
+      "c"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "a": [
+        "hello, world",
+        "she said \"hi\""
+      ],
+      "b": [
+        2,
+        5
+      ],
+      "c": [
+        3,
+        6
+      ]
+    },
+    "dtypes": {
+      "a": "object",
+      "b": "int64",
+      "c": "int64"
+    }
+  }
+}

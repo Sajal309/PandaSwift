@@ -1,0 +1,32 @@
+{
+  "count": {
+    "columns": [
+      "group",
+      "val1",
+      "val2"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "group": [
+        "a",
+        "b"
+      ],
+      "val1": [
+        3,
+        2
+      ],
+      "val2": [
+        3,
+        2
+      ]
+    },
+    "dtypes": {
+      "group": "object",
+      "val1": "int64",
+      "val2": "int64"
+    }
+  }
+}

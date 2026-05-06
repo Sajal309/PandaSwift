@@ -1,0 +1,16 @@
+{
+  "values": [
+    "hello",
+    "",
+    null,
+    "world",
+    " "
+  ],
+  "isna": [
+    false,
+    false,
+    true,
+    false,
+    false
+  ]
+}

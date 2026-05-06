@@ -1,0 +1,33 @@
+{
+  "values": [
+    1.5,
+    null,
+    3.2,
+    null,
+    5.0
+  ],
+  "isna": [
+    false,
+    true,
+    false,
+    true,
+    false
+  ],
+  "fillna_0": [
+    1.5,
+    0.0,
+    3.2,
+    0.0,
+    5.0
+  ],
+  "dropna": [
+    1.5,
+    3.2,
+    5.0
+  ],
+  "dropna_index": [
+    0,
+    2,
+    4
+  ]
+}

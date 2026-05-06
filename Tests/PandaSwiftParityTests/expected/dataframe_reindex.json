@@ -1,0 +1,32 @@
+{
+  "result": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "x",
+      "z"
+    ],
+    "data": {
+      "A": [
+        1.0,
+        null
+      ],
+      "B": [
+        3.0,
+        null
+      ],
+      "C": [
+        null,
+        null
+      ]
+    },
+    "dtypes": {
+      "A": "float64",
+      "B": "float64",
+      "C": "float64"
+    }
+  }
+}

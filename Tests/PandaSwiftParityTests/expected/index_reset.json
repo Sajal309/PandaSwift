@@ -1,0 +1,29 @@
+{
+  "reset_index": {
+    "columns": [
+      "index",
+      "A"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "index": [
+        "a",
+        "b",
+        "c"
+      ],
+      "A": [
+        1,
+        2,
+        3
+      ]
+    },
+    "dtypes": {
+      "index": "object",
+      "A": "int64"
+    }
+  }
+}

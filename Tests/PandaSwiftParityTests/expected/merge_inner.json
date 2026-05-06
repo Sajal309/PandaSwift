@@ -1,0 +1,36 @@
+{
+  "inner": {
+    "columns": [
+      "key",
+      "value_left",
+      "value_right"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "key": [
+        "b",
+        "c",
+        "d"
+      ],
+      "value_left": [
+        2,
+        3,
+        4
+      ],
+      "value_right": [
+        20,
+        30,
+        40
+      ]
+    },
+    "dtypes": {
+      "key": "object",
+      "value_left": "int64",
+      "value_right": "int64"
+    }
+  }
+}

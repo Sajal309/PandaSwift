@@ -1,0 +1,40 @@
+{
+  "concat_mixed_cols": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      0,
+      1,
+      0,
+      1
+    ],
+    "data": {
+      "A": [
+        1,
+        2,
+        1,
+        2
+      ],
+      "B": [
+        3.0,
+        4.0,
+        null,
+        null
+      ],
+      "C": [
+        null,
+        null,
+        3.0,
+        4.0
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "float64",
+      "C": "float64"
+    }
+  }
+}

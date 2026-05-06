@@ -1,0 +1,29 @@
+{
+  "json_nulls": {
+    "columns": [
+      "a",
+      "b"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "a": [
+        1.0,
+        null,
+        5.0
+      ],
+      "b": [
+        null,
+        4.0,
+        null
+      ]
+    },
+    "dtypes": {
+      "a": "float64",
+      "b": "float64"
+    }
+  }
+}

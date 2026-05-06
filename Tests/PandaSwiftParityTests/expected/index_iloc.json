@@ -1,0 +1,109 @@
+{
+  "iloc_row_0": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "x"
+    ],
+    "data": {
+      "A": [
+        1
+      ],
+      "B": [
+        6
+      ],
+      "C": [
+        11
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64",
+      "C": "int64"
+    }
+  },
+  "iloc_row_1_3": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "y",
+      "z"
+    ],
+    "data": {
+      "A": [
+        2,
+        3
+      ],
+      "B": [
+        7,
+        8
+      ],
+      "C": [
+        12,
+        13
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64",
+      "C": "int64"
+    }
+  },
+  "iloc_row_last": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      "v"
+    ],
+    "data": {
+      "A": [
+        5
+      ],
+      "B": [
+        10
+      ],
+      "C": [
+        15
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64",
+      "C": "int64"
+    }
+  },
+  "iloc_rows_cols": {
+    "columns": [
+      "A",
+      "B"
+    ],
+    "index": [
+      "x",
+      "y"
+    ],
+    "data": {
+      "A": [
+        1,
+        2
+      ],
+      "B": [
+        6,
+        7
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64"
+    }
+  },
+  "iloc_scalar": 8
+}

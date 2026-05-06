@@ -1,0 +1,66 @@
+{
+  "loc_label": {
+    "columns": [
+      "A",
+      "B"
+    ],
+    "index": [
+      "a",
+      "c"
+    ],
+    "data": {
+      "A": [
+        1,
+        3
+      ],
+      "B": [
+        4,
+        6
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64"
+    }
+  },
+  "loc_slice": {
+    "columns": [
+      "A",
+      "B"
+    ],
+    "index": [
+      "a",
+      "b"
+    ],
+    "data": {
+      "A": [
+        1,
+        2
+      ],
+      "B": [
+        4,
+        5
+      ]
+    },
+    "dtypes": {
+      "A": "int64",
+      "B": "int64"
+    }
+  },
+  "loc_label_col": {
+    "columns": [
+      "B"
+    ],
+    "index": [
+      "b"
+    ],
+    "data": {
+      "B": [
+        5
+      ]
+    },
+    "dtypes": {
+      "B": "int64"
+    }
+  }
+}

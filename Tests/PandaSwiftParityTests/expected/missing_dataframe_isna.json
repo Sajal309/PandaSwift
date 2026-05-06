@@ -1,0 +1,70 @@
+{
+  "isna": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "A": [
+        false,
+        true,
+        false
+      ],
+      "B": [
+        true,
+        false,
+        true
+      ],
+      "C": [
+        false,
+        false,
+        true
+      ]
+    },
+    "dtypes": {
+      "A": "bool",
+      "B": "bool",
+      "C": "bool"
+    }
+  },
+  "notna": {
+    "columns": [
+      "A",
+      "B",
+      "C"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "A": [
+        true,
+        false,
+        true
+      ],
+      "B": [
+        false,
+        true,
+        false
+      ],
+      "C": [
+        true,
+        true,
+        false
+      ]
+    },
+    "dtypes": {
+      "A": "bool",
+      "B": "bool",
+      "C": "bool"
+    }
+  }
+}

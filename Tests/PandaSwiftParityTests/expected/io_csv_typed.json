@@ -1,0 +1,43 @@
+{
+  "csv_typed": {
+    "columns": [
+      "int_col",
+      "float_col",
+      "str_col",
+      "bool_col"
+    ],
+    "index": [
+      0,
+      1,
+      2
+    ],
+    "data": {
+      "int_col": [
+        1,
+        2,
+        3
+      ],
+      "float_col": [
+        1.5,
+        2.5,
+        3.6
+      ],
+      "str_col": [
+        "hello",
+        "world",
+        "test"
+      ],
+      "bool_col": [
+        true,
+        false,
+        true
+      ]
+    },
+    "dtypes": {
+      "int_col": "int64",
+      "float_col": "float64",
+      "str_col": "object",
+      "bool_col": "bool"
+    }
+  }
+}

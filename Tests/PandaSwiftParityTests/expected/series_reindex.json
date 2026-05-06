@@ -1,0 +1,16 @@
+{
+  "result": {
+    "values": [
+      10.0,
+      30.0,
+      null
+    ],
+    "index": [
+      "x",
+      "z",
+      "w"
+    ],
+    "name": null,
+    "dtype": "float64"
+  }
+}

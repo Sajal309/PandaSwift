@@ -1,0 +1,26 @@
+{
+  "dropna_true": {
+    "columns": [
+      "group",
+      "val"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "group": [
+        "a",
+        "b"
+      ],
+      "val": [
+        6,
+        3
+      ]
+    },
+    "dtypes": {
+      "group": "object",
+      "val": "int64"
+    }
+  }
+}

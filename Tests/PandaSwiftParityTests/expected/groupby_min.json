@@ -1,0 +1,32 @@
+{
+  "min": {
+    "columns": [
+      "group",
+      "val1",
+      "val2"
+    ],
+    "index": [
+      0,
+      1
+    ],
+    "data": {
+      "group": [
+        "a",
+        "b"
+      ],
+      "val1": [
+        1,
+        3
+      ],
+      "val2": [
+        10,
+        30
+      ]
+    },
+    "dtypes": {
+      "group": "object",
+      "val1": "int64",
+      "val2": "int64"
+    }
+  }
+}

@@ -1,0 +1,30 @@
+{
+  "left": {
+    "values": [
+      1,
+      2,
+      3
+    ],
+    "index": [
+      "a",
+      "b",
+      "c"
+    ],
+    "name": null,
+    "dtype": "int64"
+  },
+  "right": {
+    "values": [
+      null,
+      4.0,
+      5.0
+    ],
+    "index": [
+      "a",
+      "b",
+      "c"
+    ],
+    "name": null,
+    "dtype": "float64"
+  }
+}

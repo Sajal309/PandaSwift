@@ -1,0 +1,40 @@
+{
+  "duplicate_keys": {
+    "columns": [
+      "key",
+      "val_l",
+      "val_r"
+    ],
+    "index": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "data": {
+      "key": [
+        "a",
+        "a",
+        "a",
+        "a"
+      ],
+      "val_l": [
+        1,
+        1,
+        2,
+        2
+      ],
+      "val_r": [
+        10,
+        20,
+        10,
+        20
+      ]
+    },
+    "dtypes": {
+      "key": "object",
+      "val_l": "int64",
+      "val_r": "int64"
+    }
+  }
+}

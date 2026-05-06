@@ -1,0 +1,15 @@
+{
+  "values": [
+    true,
+    null,
+    false,
+    null
+  ],
+  "isna": [
+    false,
+    true,
+    false,
+    true
+  ],
+  "dtype": "boolean"
+}
